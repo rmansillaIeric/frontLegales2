@@ -1,0 +1,26 @@
+[
+    {
+        "descripcion": "DNI frente",
+        "url": "http://www.clarin.com"
+    },
+    {
+        "descripcion": "DNI reverso",
+        "url": "http://www.clarin.com"
+    },
+    {
+        "descripcion": "Pasaporte",
+        "url": "http://www.clarin.com"
+    },
+    {
+        "descripcion": "Amparo",
+        "url": "http://www.clarin.com"
+    },
+    {
+        "descripcion": "Nota del juez",
+        "url": "http://www.clarin.com"
+    },
+    {
+        "descripcion": "Receta del Ibuprofeno",
+        "url": "http://www.clarin.com"
+    }
+]

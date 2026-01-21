@@ -1,0 +1,30 @@
+[
+    {
+        "codigo": "OSPECON",
+        "descripcion": "Opecon"
+    },
+    {
+        "codigo": "DES",
+        "descripcion": "Desempleo"
+    },
+    {
+        "codigo": "DOMESTICAS",
+        "descripcion": "Empleado domestico"
+    },
+    {
+        "codigo": "EMT",
+        "descripcion": "MONOTRIBUTISTA SOCIAL"
+    },
+    {
+        "codigo": "EXT",
+        "descripcion": "Prestaciones Extraordinarias"
+    },
+    {
+        "codigo": "Monotrib.",
+        "descripcion": "Monotributo"
+    },
+    {
+        "codigo": "PSTI",
+        "descripcion": "Plan de Salud de Trabajadores Independientes"
+    }
+]

@@ -1,0 +1,717 @@
+[
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 0
+            }
+        ],
+        "tipo": "titulo",
+        "svg": null,
+        "titulo": "FILTROS",
+        "accion": null,
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 1
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Descripcion del plan",
+        "accion": "[entreComponentes] BUSQUEDA_DESCRIPCION__LOAD01",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Busqueda por descripcion",
+                "caption": "Descripcion a buscar",
+                "campo": "descripcion"
+            }
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 2
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Identificador del plan",
+        "accion": "[entreComponentes] BUSQUEDA_DESCRIPCION__LOAD01",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Identificador del plan",
+                "caption": "Ingrese el identificador",
+                "campo": "urlReferencia"
+            }
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 5
+            }
+        ],
+        "tipo": "linea",
+        "svg": null,
+        "titulo": "",
+        "accion": null,
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 6
+            }
+        ],
+        "tipo": null,
+        "svg": "CUMPLIDO",
+        "titulo": "Cumplidos",
+        "accion": "[entreComponentes] AMPAROS__FILTER01",
+        "param": {
+            "campo": "estado",
+            "valor": "cumplida"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 7
+            }
+        ],
+        "tipo": null,
+        "svg": "VIGENTE",
+        "titulo": "Vigentes",
+        "accion": "[entreComponentes] AMPAROS__FILTER01",
+        "param": {
+            "campo": "estado",
+            "valor": "vigente"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 8
+            }
+        ],
+        "tipo": null,
+        "svg": "PENDIETE",
+        "titulo": "Pendientes",
+        "accion": "[entreComponentes] AMPAROS__FILTER01",
+        "param": {
+            "campo": "estado",
+            "valor": "pendiente"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 9
+            }
+        ],
+        "tipo": null,
+        "svg": "ALERTADO",
+        "titulo": "Alertados",
+        "accion": "[entreComponentes] AMPAROS__FILTER01",
+        "param": {
+            "campo": "estado",
+            "valor": "alerta"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 10
+            }
+        ],
+        "tipo": null,
+        "svg": "VENCIDO",
+        "titulo": "Vencidos",
+        "accion": "[entreComponentes] AMPAROS__FILTER01",
+        "param": {
+            "campo": "estado",
+            "valor": "vencida"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 11
+            }
+        ],
+        "tipo": "linea",
+        "svg": null,
+        "titulo": "",
+        "accion": null,
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "0.0",
+                "orden": 12
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Sacar filtros",
+        "accion": "[entreComponentes] AMPAROS__SACAR_FILTER01",
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "1.0",
+                "orden": 0
+            }
+        ],
+        "tipo": "titulo",
+        "svg": null,
+        "titulo": "FILTRO POR SECTOR",
+        "accion": null,
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "1.0",
+                "orden": 1
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Por sector ceador",
+        "accion": "[entreComponentes] BUSQUEDA_DESCRIPCION__LOAD01",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Sector creador",
+                "caption": "Ingrese el sector ceador",
+                "campo": "creador"
+            }
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "1.0",
+                "orden": 2
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Por sector ejecutor",
+        "accion": "[entreComponentes] BUSQUEDA_DESCRIPCION__LOAD01",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Sector ejecutor",
+                "caption": "Ingrese el sector ejecutor",
+                "campo": "ejecutor"
+            }
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "1.0",
+                "orden": 3
+            }
+        ],
+        "tipo": "linea",
+        "svg": null,
+        "titulo": "",
+        "accion": null,
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "1.0",
+                "orden": 4
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Sacar filtros",
+        "accion": "[entreComponentes] AMPAROS__SACAR_FILTER02",
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "1.1",
+                "orden": 0
+            }
+        ],
+        "tipo": "titulo",
+        "svg": null,
+        "titulo": "FILTRO POR SECTOR",
+        "accion": null,
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "1.1",
+                "orden": 1
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Por sector ceador",
+        "accion": "[entreComponentes] AMPAROS__FILTER02",
+        "param": {
+            "campo": "creador",
+            "valor": null
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "1.1",
+                "orden": 2
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Por sector ejecutor",
+        "accion": "[entreComponentes] AMPAROS__FILTER02",
+        "param": {
+            "campo": "ejecutor",
+            "valor": null
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "2.0",
+                "orden": 0
+            },
+            {
+                "menu": "2.1",
+                "orden": 0
+            }
+        ],
+        "tipo": "titulo",
+        "svg": null,
+        "titulo": "PLANES",
+        "accion": null,
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "2.0",
+                "orden": 1
+            },
+            {
+                "menu": "2.1",
+                "orden": 1
+            },
+            {
+                "menu": "3.0",
+                "orden": 1
+            },
+            {
+                "menu": "3.1",
+                "orden": 1
+            },
+            {
+                "menu": "3.4",
+                "orden": 1
+            },
+            {
+                "menu": "3.6",
+                "orden": 1
+            },
+            {
+                "menu": "3.8",
+                "orden": 1
+            },
+            {
+                "menu": "3.10",
+                "orden": 1
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Nueva tarea simple",
+        "accion": "[entreComponentes] TAREA_CARGA__LOAD01",
+        "param": {
+            "accion": "add"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "2.0",
+                "orden": 2
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Modificar el plan",
+        "accion": "[entreComponentes] PLAN_CARGA__LOAD01",
+        "param": {
+            "accion": "edit"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "2.0",
+                "orden": 3
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Eliminar el plan",
+        "accion": "[entreComponentes] PLAN_CARGA__LOAD01",
+        "param": {
+            "accion": "delete"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "2.0",
+                "orden": 4
+            },
+            {
+                "menu": "2.1",
+                "orden": 2
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Ver plan",
+        "accion": "[entreComponentes] PLAN_CARGA__LOAD01",
+        "param": {
+            "accion": "view"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "3.0",
+                "orden": 0
+            },
+            {
+                "menu": "3.1",
+                "orden": 0
+            },
+            {
+                "menu": "3.2",
+                "orden": 0
+            },
+            {
+                "menu": "3.3",
+                "orden": 0
+            },
+            {
+                "menu": "3.4",
+                "orden": 0
+            },
+            {
+                "menu": "3.5",
+                "orden": 0
+            },
+            {
+                "menu": "3.6",
+                "orden": 0
+            },
+            {
+                "menu": "3.7",
+                "orden": 0
+            },
+            {
+                "menu": "3.8",
+                "orden": 0
+            },
+            {
+                "menu": "3.9",
+                "orden": 0
+            },
+            {
+                "menu": "3.10",
+                "orden": 0
+            },
+            {
+                "menu": "3.11",
+                "orden": 0
+            }
+        ],
+        "tipo": "titulo",
+        "svg": null,
+        "titulo": "TAREAS",
+        "accion": null,
+        "param": null
+    },
+    {
+        "opcion": [
+            {
+                "menu": "3.0",
+                "orden": 2
+            },
+            {
+                "menu": "3.1",
+                "orden": 2
+            },
+            {
+                "menu": "3.4",
+                "orden": 2
+            },
+            {
+                "menu": "3.6",
+                "orden": 2
+            },
+            {
+                "menu": "3.8",
+                "orden": 2
+            },
+            {
+                "menu": "3.10",
+                "orden": 2
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Nueva tarea multiple por lapso",
+        "accion": "[entreComponentes] TAREA_CARGA__LOAD02",
+        "param": {
+            "accion": "add"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "3.0",
+                "orden": 3
+            },
+            {
+                "menu": "3.1",
+                "orden": 3
+            },
+            {
+                "menu": "3.4",
+                "orden": 3
+            },
+            {
+                "menu": "3.6",
+                "orden": 3
+            },
+            {
+                "menu": "3.8",
+                "orden": 3
+            },
+            {
+                "menu": "3.10",
+                "orden": 3
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Nueva tarea multiple por fecha",
+        "accion": "[entreComponentes] TAREA_CARGA__LOAD03",
+        "param": {
+            "accion": "add"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "3.0",
+                "orden": 4
+            },
+            {
+                "menu": "3.3",
+                "orden": 1
+            },
+            {
+                "menu": "3.6",
+                "orden": 4
+            },
+            {
+                "menu": "3.7",
+                "orden": 1
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Dar como cumplida",
+        "accion": "[eventos] EJECUTAR_TAREA_DAR_CUMPLIMIENTO",
+        "param": {
+            "accion": "darCumplimiento"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "3.8",
+                "orden": 4
+            },
+            {
+                "menu": "3.9",
+                "orden": 1
+            },
+            {
+                "menu": "3.10",
+                "orden": 4
+            },
+            {
+                "menu": "3.11",
+                "orden": 1
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Quitar cumplimiento",
+        "accion": "[eventos] EJECUTAR_TAREA_QUITAR_CUMPLIMIENTO",
+        "param": {
+            "accion": "quitarCumplimiento"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "3.0",
+                "orden": 5
+            },
+            {
+                "menu": "3.3",
+                "orden": 2
+            },
+            {
+                "menu": "3.4",
+                "orden": 4
+            },
+            {
+                "menu": "3.5",
+                "orden": 1
+            },
+            {
+                "menu": "3.8",
+                "orden": 5
+            },
+            {
+                "menu": "3.9",
+                "orden": 2
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Modificar tarea",
+        "accion": "[entreComponentes] TAREA_CARGA__LOAD01",
+        "param": {
+            "accion": "edit"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "3.0",
+                "orden": 6
+            },
+            {
+                "menu": "3.3",
+                "orden": 3
+            },
+            {
+                "menu": "3.4",
+                "orden": 5
+            },
+            {
+                "menu": "3.5",
+                "orden": 2
+            },
+            {
+                "menu": "3.8",
+                "orden": 6
+            },
+            {
+                "menu": "3.9",
+                "orden": 3
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Eliminar tarea",
+        "accion": "[entreComponentes] TAREA_CARGA__LOAD01",
+        "param": {
+            "accion": "delete"
+        }
+    },
+    {
+        "opcion": [
+            {
+                "menu": "3.0",
+                "orden": 7
+            },
+            {
+                "menu": "3.1",
+                "orden": 4
+            },
+            {
+                "menu": "3.2",
+                "orden": 1
+            },
+            {
+                "menu": "3.3",
+                "orden": 4
+            },
+            {
+                "menu": "3.4",
+                "orden": 4
+            },
+            {
+                "menu": "3.5",
+                "orden": 3
+            },
+            {
+                "menu": "3.6",
+                "orden": 5
+            },
+            {
+                "menu": "3.7",
+                "orden": 2
+            },
+            {
+                "menu": "3.8",
+                "orden": 7
+            },
+            {
+                "menu": "3.9",
+                "orden": 4
+            },
+            {
+                "menu": "3.10",
+                "orden": 5
+            },
+            {
+                "menu": "3.11",
+                "orden": 2
+            }
+        ],
+        "tipo": null,
+        "svg": null,
+        "titulo": "Ver tarea",
+        "accion": "[entreComponentes] TAREA_CARGA__LOAD01",
+        "param": {
+            "accion": "view"
+        }
+    }
+]

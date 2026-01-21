@@ -1,0 +1,58 @@
+[
+    {
+        "dni": 1,
+        "nombre": "Daniel Di Lorenzo",
+        "cuil": "12333333334",
+        "plan": "OSP",
+        "nacimiento": "1996-08-01"
+    },
+    {
+        "dni": 299999999,
+        "nombre": "Manuel Dominguez",
+        "cuil": "12333333334",
+        "plan": "OSP",
+        "nacimiento": "1996-08-01"
+    },
+    {
+        "dni": 3,
+        "nombre": "Brunos Monfrinotti",
+        "cuil": "12333333334",
+        "plan": "OSP",
+        "nacimiento": "1996-08-01"
+    },
+    {
+        "dni": 4,
+        "nombre": "Hernan Bossarello",
+        "cuil": "12333333334",
+        "plan": "OSP",
+        "nacimiento": "1996-08-01"
+    },
+    {
+        "dni": 5,
+        "nombre": "Leonardo Ruseff",
+        "cuil": "12333333334",
+        "plan": "OSP",
+        "nacimiento": "1996-08-01"
+    },
+    {
+        "dni": 6,
+        "nombre": "Jose Perez",
+        "cuil": "12333333334",
+        "plan": "OSP",
+        "nacimiento": "1996-08-01"
+    },
+    {
+        "dni": 7,
+        "nombre": "Juan Rodriguez",
+        "cuil": "12333333334",
+        "plan": "OSP",
+        "nacimiento": "1996-08-01"
+    },
+    {
+        "dni": 8,
+        "nombre": "Miguel Garcia",
+        "cuil": "12333333334",
+        "plan": "OSP",
+        "nacimiento": "1996-08-01"
+    }
+]

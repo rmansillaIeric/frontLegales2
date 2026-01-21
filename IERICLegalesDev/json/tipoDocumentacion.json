@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "descripcion": "Actas"
+    },
+    {
+        "id": 2,
+        "descripcion": "Documentos"
+    },
+    {
+        "id": 3,
+        "descripcion": "Carta documento"
+    }
+]

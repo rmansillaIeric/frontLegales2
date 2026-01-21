@@ -1,0 +1,14 @@
+@font-face {
+    font-family: 'InterVariable', sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    src: url('../assets/fonts/InterVariable.ttf') format('ttf');
+}
+html{
+    font-family: 'InterVariable',sans-serif;
+}
+
+
+body{
+    font-family: 'InterVariable',sans-serif;
+}

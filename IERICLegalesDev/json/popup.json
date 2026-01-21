@@ -1,0 +1,211 @@
+[
+    {
+        "id": "PopUp10",
+        "opcion":[{
+            "menu": "MENSAJE",
+            "orden": 0
+        }],
+        "tipo": "titulo",
+        "svg": null,
+        "titulo": "Mensajes",
+        "title":"",
+        "accion": null,
+        "param": null
+    },
+    {
+        "id": "PopUp20",
+        "opcion":[{
+            "menu": "MENSAJE",
+            "orden": 10
+        }],
+        "tipo": "linea",
+        "svg": null,
+        "titulo": "",
+        "title":"",
+        "accion": null,
+        "param": null
+    },
+    {
+        "id":"PopUp30",
+        "opcion":[{
+            "menu": "MENSAJE",
+            "orden": 20
+        }],
+        "tipo": null,
+        "svg": "CAMPANAADD",
+        "titulo": "Ver nuevos",
+        "title":"Mensajes nuevos",
+        "accion": "[entreComponentes] BUSQUEDA_DESCRIPCION__LOAD01",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Busqueda por descripcion",
+                "caption": "Descripcion a buscar",
+                "campo": "descripcion"
+            }
+        }
+    },
+    {
+        "id": "PopUp40",
+        "opcion":[{
+            "menu": "MENSAJE",
+            "orden": 30
+        }],
+        "tipo": null,
+        "svg": "CAMPANAEDIT",
+        "titulo": "Ver leidos",
+        "title":"Mensajes leidos",
+        "accion": "[entreComponentes] BUSQUEDA_DESCRIPCION__LOAD01",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Busqueda por descripcion",
+                "caption": "Descripcion a buscar",
+                "campo": "descripcion"
+            }
+        }
+    },
+    {
+        "id": "PopUp50",
+        "opcion":[{
+            "menu": "MENSAJE",
+            "orden": 40
+        }],
+        "tipo": null,
+        "svg": "CAMPANAOFF",
+        "titulo": "Ver eliminados",
+        "title":"Mensajes eliminados",
+        "accion": "[entreComponentes] BUSQUEDA_DESCRIPCION__LOAD01",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Busqueda por descripcion",
+                "caption": "Descripcion a buscar",
+                "campo": "descripcion"
+            }
+        }
+    },
+    {
+        "id": "PopUp60",
+        "opcion":[{
+            "menu": "CONFIGURACION",
+            "orden": 0
+        }],
+        "tipo": "titulo",
+        "svg": null,
+        "titulo": "Configuracion",
+        "accion": null,
+        "param": null
+    },
+    {
+        "id": "PopUp70",
+        "opcion":[{
+            "menu": "CONFIGURACION",
+            "orden": 10
+        }],
+        "tipo": "linea",
+        "svg": null,
+        "titulo": "",
+        "accion": null,
+        "param": null
+    },
+    {
+        "id": "PopUp80",
+        "opcion":[{
+            "menu": "CONFIGURACION",
+            "orden": 20
+        }],
+        "tipo": null,
+        "svg": "ROL",
+        "titulo": "Roles de usuarios",
+        "title":"Roles de los usuarios",
+        "accion": "[pageAbmUsuarios] SHOW",
+        "param": null
+        
+    },
+    {
+        "id": "PopUp90",
+        "opcion":[{
+            "menu": "CONFIGURACION",
+            "orden": 30
+        }],
+        "tipo": null,
+        "svg": "PREFERENCIAS",
+        "titulo": "Preferencias",
+        "title":"Preferencias del usuario",
+        "accion": "[entreComponentes] BUSQUEDA_DESCRIPCION__LOAD01",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Busqueda por descripcion",
+                "caption": "Descripcion a buscar",
+                "campo": "descripcion"
+            }
+        }
+    },
+    {
+        "id": "PopUp100",
+        "opcion":[{
+            "menu": "USUARIOS",
+            "orden": 0
+        }],
+        "tipo": "titulo",
+        "svg": null,
+        "titulo": "Usuarios",
+        "accion": null,
+        "param": null
+    },
+    {
+        "id": "PopUp110",
+        "opcion":[{
+            "menu": "USUARIOS",
+            "orden": 10
+        }],
+        "tipo": "linea",
+        "svg": null,
+        "titulo": "",
+        "accion": null,
+        "param": null
+    },
+    {
+        "id": "PopUp120",
+        "opcion":[{
+            "menu": "USUARIOS",
+            "orden": 20
+        }],
+        "tipo": null,
+        "svg": "DESCRIPTION",
+        "titulo": "Mis datos",
+        "title":"Datos del usuario",
+        "accion": "[pageVerUsuario] SHOW",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Busqueda por descripcion",
+                "caption": "Descripcion a buscar",
+                "campo": "descripcion"
+            }
+        }
+    },
+    {
+        "id": "PopUp130",
+        "opcion":[{
+            "menu": "USUARIOS",
+            "orden": 30
+        }],
+        "tipo": null,
+        "svg": "LOGOUT",
+        "titulo": "Logout",
+        "title":"Salir del sistema",
+        "accion": "[pageLogin] SHOW",
+        "param": {
+            "accion": "find",
+            "descripciones": {
+                "titulo": "Busqueda por descripcion",
+                "caption": "Descripcion a buscar",
+                "campo": "descripcion"
+            }
+        }
+    }
+
+]

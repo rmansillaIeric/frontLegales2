@@ -1,0 +1,76 @@
+/** @format */
+
+html { 
+	--primario: rgba(0, 81, 139, 1);
+	--primario10: rgb(113, 147, 188);
+	--primario-10: rgba(0, 41, 93, 1);
+	--on-primario: rgba(245, 245, 245, 1);
+	--on-primario-bajada: rgba(255, 255, 255, 0.6);
+	--secundario: rgb(5, 179, 206);
+	--secundario10: rgba(86, 196, 221, 1);
+	--secundario-10: rgb(8, 170, 206);
+	--on-secundario: rgb(246, 245, 245);
+	--on-secundario-bajada: rgba(255, 255, 255, 0.6);
+	--terciario: rgb(109, 206, 219);
+	--terciario10: rgb(180, 226, 224);
+	--terciario-10: rgb(87, 172, 177);
+	--on-terciario: rgba(66, 66, 66, 1);
+	--on-terciario-bajada: rgba(0, 0, 0, 0.6);
+	--ok: rgba(168, 235, 16, 1);
+	--warning: rgb(235, 224, 16);
+	--error: #b00020;
+	--titulo: #F3F4F6;
+	--fondo: #F9FAFB;
+	--seleccion: #E5E7EB;
+	--seleccionado: #cfd1d4;
+	--borde: #E5E7EB;
+	--hover: #1E40AF;
+
+	--cumplido: rgba(168, 235, 16, 1);
+	--pendiente:rgba(166, 166, 166, 1);
+	--alertado:rgb(235, 224, 16);
+	--vencido:#b00020;
+	--vigente:#0084b0;
+	--anulado:#7200b0;
+	--pausado:#003bb0;
+
+
+	--aplicacion: rgba(224, 224, 224, 1);
+	--on-aplicacion: rgba(0, 0, 0, 0.87);
+	--on-aplicacion-disabled: rgba(0, 0, 0, 0.38);
+	--on-aplicacion-separador: rgba(0, 0, 0, 0.12);
+	--on-aplicacion-bajada: rgba(0, 0, 0, 0.6);
+	--formulario: #E8F0FE;
+	--formulario-disabled: rgb(192, 192, 192);
+	--on-formulario: rgba(0, 0, 0, 0.87);
+	--on-formulario-disabled: rgba(0, 0, 0, 0.38);
+	--on-formulario-separador: rgba(0, 0, 0, 0.12);
+	--on-formulario-bajada: rgba(126, 126, 126, 0.6);
+	--velo: rgba(0, 0, 0, 0.32);
+	--negro: rgb(0, 0, 0);
+	--blanco:rgb(255,255,255)
+	
+}
+
+@media (prefers-color-scheme: dark) {
+	html {
+		--formulario: #343434;
+		--formulario-disabled: rgb(72, 72, 72);
+		--on-formulario: rgba(255, 255, 255, 0.87);
+		--on-formulario-disabled: rgba(255, 255, 255, 0.38);
+		--on-formulario-separador: rgba(255, 255, 255, 0.12);
+		--on-formulario-bajada: rgba(255, 255, 255, 0.6);
+
+		--aplicacion: #121212;
+		--on-aplicacion: rgba(255, 255, 255, 0.87);
+		--on-aplicacion-disabled: rgba(255, 255, 255, 0.38);
+		--on-aplicacion-separador: rgba(255, 255, 255, 0.12);
+		--on-aplicacion-bajada: rgba(255, 255, 255, 0.6);
+
+		--error: #cf6679;
+
+		--primario: var(--primario10);
+		--negro:rgb(255, 255, 255);
+		--blanco:rgb(0,0,0)
+	}
+}

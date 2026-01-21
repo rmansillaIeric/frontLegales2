@@ -1,0 +1,22 @@
+[
+    {
+        "codigo": "DN",
+        "descripcion": "Documentoo nacional de identidad"
+    },
+    {
+        "codigo": "CI",
+        "descripcion": "Cedula de identidad"
+    },
+    {
+        "codigo": "LC",
+        "descripcion": "Libreta civica"
+    },
+    {
+        "codigo": "LE",
+        "descripcion": "Libreta de enrolamiento"
+    },
+    {
+        "codigo": "ET",
+        "descripcion": "Extranjero"
+    }
+]

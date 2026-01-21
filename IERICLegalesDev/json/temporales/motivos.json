@@ -1,0 +1,14 @@
+[
+    {
+        "codigo": "AFILIACION",
+        "descripcion": "Pedido de afiliacion"
+    },
+    {
+        "codigo": "MEDICAMENTOS",
+        "descripcion": "Pedido de medicamentos"
+    },
+    {
+        "codigo": "MATERIALES",
+        "descripcion": "Pedido de materiales"
+    }
+]

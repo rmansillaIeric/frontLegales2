@@ -1,0 +1,10 @@
+[
+    {
+        "codigo": "AMPARO",
+        "descripcion": "Amparos"
+    },
+    {
+        "codigo": "CEDULAS",
+        "descripcion": "Cedula juducial"
+    }
+]

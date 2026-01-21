@@ -1,0 +1,21 @@
+/** @format */
+
+html {
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    position: fixed;
+    font-family: "InterVariable";
+    display: grid;
+    place-content: stretch;
+}

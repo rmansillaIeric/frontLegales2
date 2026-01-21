@@ -1,0 +1,43 @@
+{
+    "total": 3,
+    "noVotaron": 2,
+    "votaron": 1,
+    "referidos": [
+      {
+        "id": 1,
+        "idReferente": 1,
+        "socio": 148987,
+        "documento": 30077586,
+        "apellido": "AGUILERA MATIAS ",
+        "nombre": null,
+        "telefono": null,
+        "mail": null,
+        "ingreso": false,
+        "ingresoHora": null
+      },
+      {
+        "id": 2,
+        "idReferente": 1,
+        "socio": 111342,
+        "documento": 35184594,
+        "apellido": "MARCOVICH EMANUEL ",
+        "nombre": null,
+        "telefono": null,
+        "mail": null,
+        "ingreso": false,
+        "ingresoHora": null
+      },
+      {
+        "id": 3,
+        "idReferente": 1,
+        "socio": 113335,
+        "documento": 43988136,
+        "apellido": "MILITO, TOMAS AGUSTIN ",
+        "nombre": null,
+        "telefono": "454545",
+        "mail": null,
+        "ingreso": true,
+        "ingresoHora": "Dec  4 2024  5:03PM"
+        }
+    ]
+  }

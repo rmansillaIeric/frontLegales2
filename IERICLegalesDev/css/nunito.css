@@ -1,0 +1,14 @@
+@font-face {
+    font-family: 'Nunito', sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    src: url('../assets/fonts/Nunito-LightItalic.ttf') format('ttf');
+}
+html{
+    font-family: 'Nunito',sans-serif;
+}
+
+
+body{
+    font-family: 'Nunito',sans-serif;
+}

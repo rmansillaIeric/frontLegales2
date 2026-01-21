@@ -1,0 +1,18 @@
+[
+    {
+        "id":2,
+        "descripcion": "IMR"
+    },
+    {
+        "id": 3,
+        "descripcion": "Fiscalización"
+    },
+    {
+        "id": 4,
+        "descripcion": "Legales"
+    },
+    {
+        "id": 5,
+        "descripcion": "Representación"
+    }
+]

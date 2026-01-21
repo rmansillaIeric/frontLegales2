@@ -1,0 +1,37 @@
+[
+    {
+        "id": "aa0",
+        "apellido": "Di Lorenzo",
+        "nombre": "Daniel",
+        "email": "mdominguez@uoca.org",
+        "activo": true,
+        "contacto": "int 4226",
+        "roles": [
+            "usuario",
+            "administrador"
+        ]
+    },
+    {
+        "id": "aa1",
+        "apellido": "Chaves",
+        "nombre": "Gabriel",
+        "email": "mdominguez@uoca.org",
+        "activo": true,
+        "contacto": "int 4226",
+        "roles": [
+            "usuario"
+        ]
+    },
+    {
+        "id": "aa2",
+        "apellido": "Dominguez",
+        "nombre": "Manuel",
+        "email": "mdominguez@uoca.org",
+        "activo": true,
+        "contacto": "int 4226",
+        "roles": [
+            "supervisor",
+            "usuario"
+        ]
+    }
+]
