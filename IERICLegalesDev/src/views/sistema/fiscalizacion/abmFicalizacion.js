@@ -27,6 +27,7 @@ import { AbrirLegajo } from "./Legajo/AbrirLegajo";
 import { Footer } from "./Footer";
 import { accionBloqueada } from "../../css/accionBloqueada.";
 import { formatCase } from "../../../libs/funciones";
+import { AntieconomicoHandler } from "./Antieconomico";
 
 const MEDIA_CHANGE = "ui.media.timeStamp";
 const SCREEN = "screen.timeStamp";
@@ -43,7 +44,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 		super();
 		this.area = "body";
 		this.current = "";
-		this.hidden = true;
+		//this.hidden = true;
 		this.dataSource = [];
 		this.grid = [];
 		this.item = null;
@@ -262,22 +263,21 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 		`;
 	}
 
-	antieconomico() {
+antieconomico() {
   if (!this.item) {
     store.dispatch(showWarning("Error", "Debe seleccionar un registro", "fondoAmarillo", 4000));
     return;
   }
 
   const handler = this.shadowRoot.getElementById("handlerAntieconomico");
-  if (!handler) {
-    console.error("No se encontró el componente AntieconomicoHandler");
-    return;
-  }
+  if (!handler) return console.error("No se encontró el componente AntieconomicoHandler");
 
-  handler.legajoId = this.item.id;
-  handler.mensaje = "";
-  handler.hidden = false; 
+  handler.show(this.item.id); 
+ console.log("ID del legajo que se va a marcar:", this.item.id);
+
 }
+
+
 
 	_handleAntieconomicoUpdate(e) {
 		const legajoId = e.detail.legajoId;
@@ -286,6 +286,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			this.dataSource[index].antieconomico = true;
 			this._actualizarPaginado();
 		}
+
 	}
 
 	_handleLegajosObtenidos(e) {

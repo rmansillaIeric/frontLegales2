@@ -1,6 +1,10 @@
 import { LitElement, html, css } from "lit";
+import { store } from "../../../redux/store";
+import { connect } from "@brunomon/helpers/connect";
+import { dmdButton } from "../../css/dmdButton";
 
-export class AntieconomicoHandler extends LitElement {
+
+export class AntieconomicoHandler extends connect(store)(LitElement) {
   static properties = {
     legajoId: { type: String },
     mensaje: { type: String, state: true },
@@ -11,54 +15,86 @@ export class AntieconomicoHandler extends LitElement {
     super();
     this.legajoId = "";
     this.mensaje = "";
-    this.hidden = true; // inicialmente oculto
+    this.hidden = true;
   }
 
   static styles = css`
+   ${dmdButton}
     :host {
-      display: block;
+      display: grid;
     }
-    :host([hidden]) {
-      display: none;
-    }
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-    }
-    .modal {
-      background: var(--fondo, white);
-      padding: 1.5rem;
+
+    /* :host([hidden]) { display: none; } */
+
+    dialog {
+      padding: 0;
+      border: 0;
       border-radius: 0.5rem;
       max-width: 400px;
-      width: 100%;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      width: 90%;
     }
-    button {
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-content {
+      display: grid;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      background-color: var(--fondo);
+    }
+
+    #div-detalle {
+		  display: grid;
+			height: 175px;
+			/* padding: 0.5rem 0rem; */
+			font-size: var(--font-header-h2-size);
+			align-items: center;
+			gap: 0.5rem;
+			margin: 0 auto;
+     margin-left: 45px;
+	  }
+
+    .buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
       margin-top: 1rem;
+    }
+
+    .texto-ayuda {
+			font-size: 0.5rem;
+			color: var(--text-secondary);
+			line-height: 1.3;
+			}
+		.texto-ayuda .bold {
+			font-weight: bold;
+			}
+    button {
       padding: 0.5rem 1rem;
       cursor: pointer;
-      margin-right: 0.5rem;
     }
-    .mensaje {
-      margin-top: 0.5rem;
-      color: red;
-      font-weight: bold;
-    }
+    #div-botones {
+			display: grid;
+			grid-template-columns: min-content min-content;
+			padding-top: 0.5rem;
+			gap: 0.5rem;
+			justify-content: right;
+			padding-right: 0.4rem;
+		}     
   `;
 
-  /** Método público para abrir el modal */
-  open(legajoId) {
+  show(legajoId) {
+    if (!legajoId) return console.error("Debe pasar un legajoId válido");
     this.legajoId = legajoId;
     this.mensaje = "";
     this.hidden = false;
   }
 
-  /** Método para cerrar el modal */
   close() {
     this.hidden = true;
     this.legajoId = "";
@@ -76,7 +112,7 @@ export class AntieconomicoHandler extends LitElement {
 
     try {
       const res = await fetch(
-        `https://localhost:44372/v1/Legajos/${this.legajoId}/anti-economico`,
+        `https://localhost:44372/v1/legajos/Anti-economico/${this.legajoId}`,
         {
           method: "PATCH",
           headers: {
@@ -99,28 +135,65 @@ export class AntieconomicoHandler extends LitElement {
         })
       );
 
-      // Ocultar modal después de 1 segundo
-      setTimeout(() => this.close(), 1000);
+      setTimeout(() => this.close(), 2500);
     } catch (err) {
       console.error(err);
       this.mensaje = "Error al actualizar el estado antieconómico";
     }
   }
+  async updated(changedProperties) {
+    if (changedProperties.has("hidden")) {
+      await this.updateComplete;
+      const dialog = this.shadowRoot.getElementById("dialogo");
+      if (!dialog) return;
 
-  render() {
-    if (this.hidden) return html``; // No renderizar si está oculto
-
-    return html`
-      <div class="overlay">
-        <div class="modal">
-          <div>¿Desea marcar este legajo como antieconómico?</div>
-          <button @click=${this.marcarAntieconomico}>Confirmar</button>
-          <button @click=${this.close}>Cancelar</button>
-          <div class="mensaje">${this.mensaje}</div>
-        </div>
-      </div>
-    `;
+      if (!this.hidden) {
+        dialog.showModal();
+      } else {
+        dialog.close();
+      }
+    }
   }
+  render() {
+    return html`
+    <dialog id="dialogo">
+      <div class="modal-content">
+
+
+      <div id="div-detalle">
+        <p class="texto-ayuda">
+          ¿Desea marcar este legajo como antieconómico?
+        </p>
+
+        ${this.mensaje
+        ? html`
+              <p class="texto-ayuda">
+                ${this.mensaje}
+              </p>
+            `
+        : null}
+
+</div>
+
+        <div class="div-botones">
+          <button class="dmd-button" soloTexto @click=${this.close}>
+            Cancelar
+          </button>
+          <button
+            class="dmd-button"
+            normal
+            bordeRedondo
+            @click=${this.marcarAntieconomico}
+          >
+            Aceptar
+          </button>
+        </div>
+
+      </div>
+    </dialog>
+  `;
+  }
+
 }
 
-customElements.define("antieconomico-handler", AntieconomicoHandler);
+window.customElements.define("antieconomico-handler", AntieconomicoHandler);

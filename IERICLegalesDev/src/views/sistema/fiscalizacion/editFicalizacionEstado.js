@@ -210,7 +210,6 @@ export class editFicalizacionEstado extends connect(store)(LitElement) {
 			</dialog>
 		`;
 	}
-
 	async aceptar() {
 		const estadoSelect = this.shadowRoot.getElementById("estado");
 		const nuevoEstadoId = estadoSelect?.value;
@@ -218,6 +217,16 @@ export class editFicalizacionEstado extends connect(store)(LitElement) {
 		const estadoActualId = String(this._data?.estadoId ?? "");
 
 		// Validaciones
+		if (!nuevoEstadoId) {
+			return store.dispatch(
+				showWarning(
+					"",
+					"Debe seleccionar un estado",
+					"fondoAmarillo",
+					4000
+				)
+			);
+		}
 		if (!nuevoEstadoId || nuevoEstadoId === estadoActualId) {
 			return store.dispatch(
 				showWarning(
