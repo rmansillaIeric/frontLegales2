@@ -1,30 +1,32 @@
 import { store } from "../../../../redux/store";
 import { showWarning } from "../../../../redux/ui/actions";
+import { invalidCUITCUIL } from "../../../../libs/funciones";
 
 const limpiarNumeros = (valor) => valor.replace(/\D/g, '');
 
 // Validar CUIT
 export const validarCUIT = (cuit) => {
-    if (cuit) {
-        if (!/^\d{11}$/.test(cuit)) {
-            store.dispatch(showWarning(
-                "",
-                "El CUIT debe tener 11 caracteres",
-                "fondoAmarillo",
-                3500
-            ));
-            return false;
-        }
-        const limpio = limpiarNumeros(cuit);
-        if (limpio.length !== 11) {
-            store.dispatch(showWarning(
-                "",
-                "El CUIT ingresado no es válido",
-                "fondoAmarillo",
-                3500
-            ));
-            return false;
-        }
+    if (!cuit) return true;
+
+    const limpio = limpiarNumeros(cuit);
+
+    if (limpio.length !== 11) {
+        store.dispatch(showWarning(
+            "",
+            "El CUIT debe tener 11 dígitos",
+            "fondoAmarillo",
+            3500
+        ));
+        return false;
+    }
+    if (invalidCUITCUIL(limpio)) {
+        store.dispatch(showWarning(
+            "",
+            "El CUIT ingresado no es válido",
+            "fondoAmarillo",
+            3500
+        ));
+        return false;
     }
     return true;
 };

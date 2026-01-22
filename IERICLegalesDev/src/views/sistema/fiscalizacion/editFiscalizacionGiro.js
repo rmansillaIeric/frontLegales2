@@ -9,7 +9,6 @@ import { dmdButton } from "../../css/dmdButton";
 import { dmdInput } from "../../css/dmdInput";
 import { dmdSelect } from "../../css/dmdSelect";
 import { cambioGiro } from "./filtro/giroUtils";
-
 import { aceptar, cancelar } from "../../../redux/pageAbmFiscalizacionFiltro/actions";
 import { showWarning, showConfirm } from "../../../redux/ui/actions";
 
@@ -114,7 +113,7 @@ export class editFiscalizacionGiro extends connect(store)(LitElement) {
      #div-cuerpo {
 				display: grid;
 				height: auto;
-				background-color: var(--formulario);
+				background-color: var(--fondo);
 				font-size: var(--font-header-h1-menos-size);
 				justify-content: center;
 				align-content: flex-start;

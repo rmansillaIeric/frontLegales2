@@ -59,11 +59,11 @@ export class editFicalizacionEstado extends connect(store)(LitElement) {
 		   #div-cuerpo {
 				display: grid;
 				height: auto;
-				background-color: var(--formulario);
+				background-color: var(--fondo);
 				font-size: var(--font-header-h1-menos-size);
 				justify-content: center;
 				align-content: flex-start;
-				grid-gap: 0.2rem;
+				grid-gap: 0.9rem;
 				padding-bottom: 0.5rem;
 				box-sizing: border-box;
 				border: 0;
@@ -156,7 +156,6 @@ export class editFicalizacionEstado extends connect(store)(LitElement) {
 
 		this.requestUpdate();
 	}
-
 	willUpdate(changedProperties) {
 		if (changedProperties.has("hidden")) {
 			const dialog = this.shadowRoot.getElementById("dialogo");
@@ -172,7 +171,6 @@ export class editFicalizacionEstado extends connect(store)(LitElement) {
 
 	render() {
 		const selectedId = this._data?.estadoId ?? "";
-
 		return html`
 			<dialog id="dialogo">
 				<div id="div-cuerpo">
@@ -237,13 +235,11 @@ export class editFicalizacionEstado extends connect(store)(LitElement) {
 				)
 			);
 		}
-
 		if (!this.estadosLegajo.some((e) => e.id === nuevoEstadoId)) {
 			return store.dispatch(
 				showWarning("Error", "El estado seleccionado no es válido", "fondoError", 4000)
 			);
 		}
-
 		try {
 			const token = localStorage.getItem("token");
 			const response = await fetch("https://localhost:44372/v1/legajos/CambiarEstado", {
@@ -258,7 +254,6 @@ export class editFicalizacionEstado extends connect(store)(LitElement) {
 					fechaCambioEstado: new Date().toISOString(),
 				}),
 			});
-
 			if (response.ok) {
 				const nuevoEstadoNombre =
 					this.estadosLegajo.find((e) => e.id == nuevoEstadoId)?.nombre ?? "";
@@ -293,16 +288,13 @@ export class editFicalizacionEstado extends connect(store)(LitElement) {
 			);
 		}
 	}
-
 	cancelar() {
 		this.hidden = true;
 		store.dispatch(cancelar());
 	}
-
 	stateChanged(state, name) {
 		this.hidden = true;
 	}
-
 	static get properties() {
 		return {
 			data: { type: Object },

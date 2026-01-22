@@ -180,7 +180,6 @@ export class FiscaInicio extends LitElement {
         }
 
 `;
-
     firstUpdated() {
         this.activeTab = this.initialTab;
         this.addEventListener("legajos-enviados", (e) => {
@@ -211,18 +210,15 @@ export class FiscaInicio extends LitElement {
         }
 });
 
-
    this.addEventListener("apply", (e) => {
     const fechaFilters = e.detail.filters.map(f => ({
         label: "Fecha",
         value: f.value 
     }));
 
-    const otherFilters = this.appliedFilters?.filter(f => f.label !== "Fecha") || [];
-    
+    const otherFilters = this.appliedFilters?.filter(f => f.label !== "Fecha") || [];  
     this.appliedFilters = [...otherFilters, ...fechaFilters];
     this.filtroActivo = this.appliedFilters.length > 0;
-
     const abm = this.shadowRoot.getElementById("abmFiscalizacion");
     if (abm && typeof abm.cargarLegajos === "function") {
         abm.cargarLegajos(e.detail.filters);
@@ -334,7 +330,6 @@ export class FiscaInicio extends LitElement {
                 ${this.activeTab === 'fiscalizacion' ? 'Legajos' : 'Legajos Enviados'}
             </button>
         </div>
-
         <div class="subheader">
             <h2 style="font-size:20px;font-weight:bold;">Fiscalización</h2>
             <div class="search-container">

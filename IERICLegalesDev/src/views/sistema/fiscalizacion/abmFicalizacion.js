@@ -44,7 +44,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 		super();
 		this.area = "body";
 		this.current = "";
-		//this.hidden = true;
 		this.dataSource = [];
 		this.grid = [];
 		this.item = null;
@@ -61,7 +60,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 		this.shadowRoot.getElementById("editFiscalizacionEstado")
 			.addEventListener("estado-cambiado", e => this._actualizarFila(e.detail));
 	}
-
 	_actualizarFila(itemActualizado) {
 		//buscamos en dataSource el indice de la fila 
 		const index = this.dataSource.findIndex(x => x.id === itemActualizado.id);
@@ -112,7 +110,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 				border-bottom: 0;
 				min-width: max-content;
 			}
-
 			.dmd-grid-datos-registro.acciones {
 				display: flex;
 				align-items: center;
@@ -124,7 +121,16 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 				pointer-events:none;
 				filter:grayscale(100%);
 			}
-		
+
+			.dmd-grid-datos-registros:not([seleccionado]):nth-child(odd) {
+			background-color: var(--fila-impar);
+			}
+
+			.dmd-grid-datos-registros:not([seleccionado]):nth-child(even) {
+			background-color: var(--fila-par);
+			}
+
+					
 		`;
 	}
 	render() {
@@ -228,11 +234,9 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 	                </div>
 			    </div>					
 			    </div>				
-				</div>
-					
+				</div>					
 				`;
 			})}
-
 	        <ver-paginacion
 			.totalResultados=${this.dataSource.length}
 			.paginaActual=${this.paginaActual}
@@ -244,7 +248,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			></ver-paginacion>
 					</div>
 				</div>
-
 			</div>
 			<abm-ficalizacion-filtro hidden id="filtro"></abm-ficalizacion-filtro>
 			<edit-ficalizacion-01 id="editFiscalizacion01"></edit-ficalizacion-01>
@@ -262,23 +265,16 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			<antieconomico-handler id="handlerAntieconomico" @antieconomico-update="${this._handleAntieconomicoUpdate}"></antieconomico-handler>
 		`;
 	}
+	antieconomico() {
+		if (!this.item) {
+			store.dispatch(showWarning("Error", "Debe seleccionar un registro", "fondoAmarillo", 4000));
+			return;
+		}
 
-antieconomico() {
-  if (!this.item) {
-    store.dispatch(showWarning("Error", "Debe seleccionar un registro", "fondoAmarillo", 4000));
-    return;
-  }
-
-  const handler = this.shadowRoot.getElementById("handlerAntieconomico");
-  if (!handler) return console.error("No se encontró el componente AntieconomicoHandler");
-
-  handler.show(this.item.id); 
- console.log("ID del legajo que se va a marcar:", this.item.id);
-
-}
-
-
-
+		const handler = this.shadowRoot.getElementById("handlerAntieconomico");
+		if (!handler) return console.error("No se encontró el componente AntieconomicoHandler");
+		handler.show(this.item.id);
+	}
 	_handleAntieconomicoUpdate(e) {
 		const legajoId = e.detail.legajoId;
 		const index = this.dataSource.findIndex(x => x.id === legajoId);
@@ -288,9 +284,7 @@ antieconomico() {
 		}
 
 	}
-
 	_handleLegajosObtenidos(e) {
-		console.log("Legajos recibidos:", e.detail.data);
 		this.dataSource = e.detail.data;
 		this.grid = [...this.dataSource.slice(0, 6)];
 		this.totalResultados = this.dataSource.length;
@@ -357,18 +351,15 @@ antieconomico() {
 		if (name === FILTRO_ACEPTAR) {
 			const dataFiltrada =
 				state.pageAbmFiscalizacionFiltro?.aceptar?.item;
-
 			if (!Array.isArray(dataFiltrada)) {
 				return;
 			}
-
 			this.dataSource = [...dataFiltrada];
 			this.paginaActual = 1;
 			this._actualizarPaginado();
 		}
 
 		if (name === FILTRO_LIMPIAR) {
-			console.log("Limpiar filtros");
 
 			this.dataSource = [...this.dataOriginal];
 			this.grid = [...this.dataOriginal];
@@ -427,7 +418,6 @@ antieconomico() {
 			return;
 		}
 		const legajoConDatos = await LegajoDatos(this.item);
-		console.log(" Legajo con datos completos:", legajoConDatos);
 		//Pasamos al modal los datos completos
 		componenteDetalle.data = legajoConDatos;
 		componenteDetalle.showDetail();
@@ -523,7 +513,6 @@ antieconomico() {
 	}
 	async cargarDatosLegajo(legajo) {
 		const legajoConDatos = await LegajoDatos(legajo);
-		console.log(" Legajo con datos:", legajoConDatos);
 		actas.grid = actas.dataSource;
 		actas.requestUpdate();
 	}
@@ -567,7 +556,6 @@ antieconomico() {
 			}
 
 			const datosFiltrados = await response.json();
-			console.log("Datos filtrados recibidos del servidor:", datosFiltrados);
 
 			// Actualizamos el datasource y la grilla
 			this.dataSource = datosFiltrados;

@@ -80,6 +80,10 @@ export class verFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
                 background-color: var(--aplicacion);
                 grid-gap: 1rem;
                 justify-items: center;
+
+                --fila-par: var(--fondo);
+				--fila-impar: var(--on-primario);
+				--fila-seleccionada: var(--seleccionado)
             }
 
          /*    :host([hidden]) {
@@ -102,7 +106,15 @@ export class verFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
             display: flex;
             align-items: center;
             gap: 0.4rem;
-        }
+            }
+            .dmd-grid-datos-registros:not([seleccionado]):nth-child(odd) {
+			background-color: var(--fila-impar);
+			}
+
+			.dmd-grid-datos-registros:not([seleccionado]):nth-child(even) {
+			background-color: var(--fila-par);
+			}
+            
             
         `;
     }
@@ -176,9 +188,7 @@ export class verFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
                             </div>
                             </div>
                             `;
-            })}
-
-            
+            })}         
 	        <ver-paginacion
 			.totalResultados=${this.dataSource.length}
 			.paginaActual=${this.paginaActual}
