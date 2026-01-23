@@ -202,29 +202,19 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 									<div class="dmd-grid-datos-registro" style="text-align:center">${item.fechaUlitmoEstado}</div>
 									<div class="dmd-grid-datos-registro" style="text-align:center">${item.fechaGiro}</div>
 									<div class="dmd-grid-datos-registro acciones">
-									<div view @click=${() => {
-						this._seleccionarFila(item);
-						this.modificar();
-					}}>${SVGS["FLAG"]}<label style="display:none">Estado</label></div>
-									<div view @click=${(e) => {
-						this._seleccionarFila(item);
-						this.giro();
-					}}>${SVGS["VERIFIED"]}<label style="display:none">Girar</label></div>
-									<div view 
-                    @click=${e => {
-						e.stopPropagation();
-						this._seleccionarFila(item);
-						this.detalle();
-					}}>${SVGS["VER"]}<label style="display:none">Ver Detalle</label>
-				</div>
-				<div view @click=${(e) => {
-						e.stopPropagation();
-						this._seleccionarFila(item);
-						this.historial();
-					}}>
-						${SVGS["EDIT"]}
-						<label style="display:none">Historial</label>
+									<div view @click=${() => this._seleccionado(item, () => this.modificar())}>
+						${SVGS["FLAG"]}<label style="display:none">Estado</label>
 					</div>
+					<div view @click=${() => this._seleccionado(item, () => this.giro())}>
+						${SVGS["VERIFIED"]}<label style="display:none">Girar</label>
+					</div>
+					<div view @click=${(e) => this._seleccionado(item, () => this.detalle())}>
+						${SVGS["VER"]}<label style="display:none">Ver Detalle</label>
+					</div>
+					<div view @click=${(e) => this._seleccionado(item, () => this.historial())}>
+						${SVGS["EDIT"]}<label style="display:none">Historial</label>
+					</div>
+
 
 					<div view class="accion-login ${item.antieconomico ? 'disabled' : ''}"
 					@click=${(e) => {
@@ -380,10 +370,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			this.paginaActual = 1;
 			this._actualizarPaginado();
 		}
-
 		if (name === FILTRO_LIMPIAR) {
-			console.log("Limpiar filtros");
-
 			this.dataSource = [...this.dataOriginal];
 			this.grid = [...this.dataOriginal];
 			this.item = null;
@@ -452,6 +439,14 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 	filtrar() {
 		this.shadowRoot.getElementById("filtro").hidden = false;
 	}
+
+	_seleccionado(item, callback) {
+		this._seleccionarFila(item);
+		if (typeof callback === "function") {
+			callback();
+		}
+	}
+
 	modificar() {
 		if (!this.item) {
 			store.dispatch(showWarning("Validación", "Debe seleccionar una fila", "fondoAmarillo", 4000));
