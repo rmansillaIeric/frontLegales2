@@ -35,8 +35,7 @@ export class FechaFiltro extends connect(store)(LitElement) {
         align-content: flex-start;
         grid-gap:.2rem;
         padding:.5rem;
-        box-sizing: border-box;
-        
+        box-sizing: border-box;        
     }
 
       #dialogo {
@@ -49,8 +48,6 @@ export class FechaFiltro extends connect(store)(LitElement) {
         height: 240px;
         background-color: var(--fondo);
         border: 0.5px solid var(--borde);
-       
-
       }
       #dialogo::backdrop {
         background-color: transparent;  

@@ -106,7 +106,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			}
 			.dmd-grid-datos-titulos,
 			.dmd-grid-datos-registros {
-				grid-template-columns: 7.5rem 3.8rem 7.5rem 14rem 6.5rem 7.5rem 6.5rem 9rem 7rem 8.5rem 7rem 7rem 7.5rem;
+				grid-template-columns: 1.5rem 7.5rem 3.8rem 7.5rem 14rem 6.5rem 7.5rem 6.5rem 9rem 7rem 8.5rem 7rem 7rem 7.5rem;
 				border-bottom: 0;
 				min-width: max-content;
 			}
@@ -129,7 +129,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			.dmd-grid-datos-registros:not([seleccionado]):nth-child(even) {
 			background-color: var(--fila-par);
 			}
-
 					
 		`;
 	}
@@ -146,7 +145,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 						<cerrar class="dmd-grid-cabecera-find-cerrar" hidden>${SVGS["CLOSE"]}</cerrar>
 					</div>  -->
 				</div>
-
 				<div class="dmd-grid-cuerpo">
 					<div class="dmd-grid-menu">
 						<div @click=${this._menuAmpliarDmdGrid}>${SVGS["FLECHARIGTH"]}<label style="display:none"></label></div>
@@ -168,6 +166,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 					</div>
 					<div class="dmd-grid-datos">
 						<div class="dmd-grid-datos-titulos">
+                            <input type="checkbox" @change=${this._toggleSeleccionados} .checked=${this._todosSeleccionados()} />
 							<div .campo=${"acta"} class="dmd-grid-datos-titulo"><label>Acta de inspección</label></div>
 							<div .campo=${"ieric"} class="dmd-grid-datos-titulo"><label>IERIC</label></div>
 							<div .campo=${"cuit"} class="dmd-grid-datos-titulo"><label>CUIT</label></div>
@@ -185,6 +184,12 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 						${this.grid.map((item, index) => {
 				return html`
 								<div class="dmd-grid-datos-registros" .item=${item} .index=${index}   @click=${() => this._seleccionarFila(item)}>
+									<div class="dmd-grid-datos-registro" style="text-align:center;">
+									<input type="checkbox" 
+											.checked=${item._checked || false} 
+											@click=${e => e.stopPropagation()} 
+											@change=${e => this._toggleSeleccionFila(e, item)} />
+									</div>
 									<div class="dmd-grid-datos-registro" style="text-align:center;">${item.actaDeObra}</div>
 									<div class="dmd-grid-datos-registro" style="text-align:center;">${item.nroieric}</div>
 									<div class="dmd-grid-datos-registro" style="text-align:center">${item.cuit}</div>
@@ -265,6 +270,19 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			<antieconomico-handler id="handlerAntieconomico" @antieconomico-update="${this._handleAntieconomicoUpdate}"></antieconomico-handler>
 		`;
 	}
+	_toggleSeleccionFila(e, item) {
+		item._checked = e.target.checked;
+		this.requestUpdate();
+	}
+	_toggleSeleccionados(e) {
+		const checked = e.target.checked;
+		this.dataSource.forEach(item => item._checked = checked);
+		this._actualizarPaginado();
+	}
+	_todosSeleccionados() {
+		return this.dataSource.length > 0 && this.dataSource.every(item => item._checked);
+	}
+
 	antieconomico() {
 		if (!this.item) {
 			store.dispatch(showWarning("Error", "Debe seleccionar un registro", "fondoAmarillo", 4000));
@@ -273,7 +291,10 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 
 		const handler = this.shadowRoot.getElementById("handlerAntieconomico");
 		if (!handler) return console.error("No se encontró el componente AntieconomicoHandler");
+
 		handler.show(this.item.id);
+		console.log("ID del legajo que se va a marcar:", this.item.id);
+
 	}
 	_handleAntieconomicoUpdate(e) {
 		const legajoId = e.detail.legajoId;
@@ -285,6 +306,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 
 	}
 	_handleLegajosObtenidos(e) {
+		console.log("Legajos recibidos:", e.detail.data);
 		this.dataSource = e.detail.data;
 		this.grid = [...this.dataSource.slice(0, 6)];
 		this.totalResultados = this.dataSource.length;
@@ -360,6 +382,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 		}
 
 		if (name === FILTRO_LIMPIAR) {
+			console.log("Limpiar filtros");
 
 			this.dataSource = [...this.dataOriginal];
 			this.grid = [...this.dataOriginal];
@@ -418,6 +441,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			return;
 		}
 		const legajoConDatos = await LegajoDatos(this.item);
+		console.log(" Legajo con datos completos:", legajoConDatos);
 		//Pasamos al modal los datos completos
 		componenteDetalle.data = legajoConDatos;
 		componenteDetalle.showDetail();
@@ -513,6 +537,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 	}
 	async cargarDatosLegajo(legajo) {
 		const legajoConDatos = await LegajoDatos(legajo);
+		console.log(" Legajo con datos:", legajoConDatos);
 		actas.grid = actas.dataSource;
 		actas.requestUpdate();
 	}
@@ -556,6 +581,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			}
 
 			const datosFiltrados = await response.json();
+			console.log("Datos filtrados recibidos del servidor:", datosFiltrados);
 
 			// Actualizamos el datasource y la grilla
 			this.dataSource = datosFiltrados;
@@ -566,7 +592,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			console.error("Error al filtrar por fecha:", error);
 		}
 	}
-
 	willUpdate(changed) {
 		if (changed.has("searchText")) {
 			this._filtrarGeneral(this.searchText);

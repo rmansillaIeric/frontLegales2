@@ -186,44 +186,42 @@ export class FiscaInicio extends LitElement {
             this.changeTab("verfiscalizacion");
         }
         )
-    this.addEventListener("filtro-aplicado", (e) => {
+        this.addEventListener("filtro-aplicado", (e) => {
             this.filtroActivo = true;
             this.appliedFilters = e.detail.filters;
         })
         this.addEventListener("fecha-aplicada", (e) => {
-        this.fechaFiltro = e.detail;
+            this.fechaFiltro = e.detail;
+            const newFilters = [...(this.appliedFilters || [])];
+            const index = newFilters.findIndex(f => f.label === "Fecha");
+            if (index > -1) {
+                newFilters[index] = { label: "Fecha", value: this.fechaFiltro.value };
+            } else {
+                newFilters.push({ label: "Fecha", value: this.fechaFiltro.value });
+            }
+            this.appliedFilters = newFilters;
+            this.filtroActivo = this.appliedFilters.length > 0;
 
-        const newFilters = [...(this.appliedFilters || [])];
-        const index = newFilters.findIndex(f => f.label === "Fecha");
-        if (index > -1) {
-            newFilters[index] = { label: "Fecha", value: this.fechaFiltro.value };
-        } else {
-            newFilters.push({ label: "Fecha", value: this.fechaFiltro.value });
-        }
-        //lit detecte los nuevos cambios
-        this.appliedFilters = newFilters;
-        this.filtroActivo = this.appliedFilters.length > 0;
+            const abm = this.shadowRoot.getElementById("abmFiscalizacion");
+            if (abm && typeof abm.cargarLegajos === "function") {
+                abm.cargarLegajos(this.fechaFiltro);
+            }
+        });
 
-        const abm = this.shadowRoot.getElementById("abmFiscalizacion");
-        if (abm && typeof abm.cargarLegajos === "function") {
-            abm.cargarLegajos(this.fechaFiltro);
-        }
-});
+        this.addEventListener("apply", (e) => {
+            const fechaFilters = e.detail.filters.map(f => ({
+                label: "Fecha",
+                value: f.value
+            }));
 
-   this.addEventListener("apply", (e) => {
-    const fechaFilters = e.detail.filters.map(f => ({
-        label: "Fecha",
-        value: f.value 
-    }));
-
-    const otherFilters = this.appliedFilters?.filter(f => f.label !== "Fecha") || [];  
-    this.appliedFilters = [...otherFilters, ...fechaFilters];
-    this.filtroActivo = this.appliedFilters.length > 0;
-    const abm = this.shadowRoot.getElementById("abmFiscalizacion");
-    if (abm && typeof abm.cargarLegajos === "function") {
-        abm.cargarLegajos(e.detail.filters);
-    }
-});
+            const otherFilters = this.appliedFilters?.filter(f => f.label !== "Fecha") || [];
+            this.appliedFilters = [...otherFilters, ...fechaFilters];
+            this.filtroActivo = this.appliedFilters.length > 0;
+            const abm = this.shadowRoot.getElementById("abmFiscalizacion");
+            if (abm && typeof abm.cargarLegajos === "function") {
+                abm.cargarLegajos(e.detail.filters);
+            }
+        });
 
     }
     toggleSearch() {
@@ -252,10 +250,8 @@ export class FiscaInicio extends LitElement {
         const boton = this.shadowRoot.querySelector(".dmd-button-filter");
 
         if (!filtro || !boton) return;
-
         const dialog = filtro.shadowRoot.getElementById("dialogo");
         if (!dialog) return;
-
         dialog.style.position = 'absolute';
         dialog.style.zIndex = '1000';
         dialog.style.top = `${boton.offsetTop + boton.offsetHeight + 6}px`;
@@ -281,6 +277,10 @@ export class FiscaInicio extends LitElement {
 
         filtro.hidden = false;
     }
+
+    enviar() {
+
+    }
     limpiarfiltro() {
         const filtro = this.shadowRoot.getElementById("legajoFiltro");
         if (filtro) {
@@ -290,9 +290,7 @@ export class FiscaInicio extends LitElement {
             }
             filtro.cancelar();
             //this.filtroActivo = false;
-
             this.fechaFiltro = null;
-
             this.appliedFilters = [];
             this.filtroActivo = false;
 
@@ -315,12 +313,10 @@ export class FiscaInicio extends LitElement {
 
         store.dispatch(limpiarfiltro());
         this.hidden = true;
-
     }
     limpiarInputs() {
         this.resetFiltro();
     }
-
     render() {
         return html`
         <div class="header">
@@ -369,10 +365,14 @@ export class FiscaInicio extends LitElement {
         class="dmd-button-filter" normal bordeRedondo @click="${() => this.filtro()}">
         Filtro
     </button>
-
-    <button 
+    <button  
         class="dmd-button-filter" normal bordeRedondo @click="${() => this.filtroFecha()}">
         Fecha
+    </button>  
+    <button  
+        class="dmd-button-filter" normal bordeRedondo     style="margin-left:auto; position:absolute; right:294px;"
+  @click="${() => this.enviar()}">
+        Enviar
     </button>
 
   </div>
@@ -416,7 +416,6 @@ export class FiscaInicio extends LitElement {
         id="fechaFiltro"
         hidden>
         </fecha-filtro>
-
     `;
     }
 

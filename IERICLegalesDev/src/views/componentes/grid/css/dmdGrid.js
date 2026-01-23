@@ -153,6 +153,6 @@ export const dmdGrid = css`
 	}
 	.dmd-grid-datos-registro {
 		box-sizing: border-box;
-		padding: 0rem 1rem;
+		/* padding: 0rem 1rem; */
 	}
 `;
