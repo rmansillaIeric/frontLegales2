@@ -128,7 +128,8 @@ export const dmdGrid = css`
 		border-color: transparent;
 		margin-right: 0.1rem;
 		margin-left: 0.3rem;
-		border-bottom-color: var(--on-formulario);
+		border-bottom-color: var(--aplicacion);
+		background-color: var(--aplicacion);
 	}
 	.dmd-grid-datos-titulo[dmd-grid-orden]:before,
 	.dmd-grid-datos-titulo[dmd-grid-orden-descendente]:before {
@@ -143,7 +144,7 @@ export const dmdGrid = css`
 		border-color: transparent;
 		margin-right: 0.1rem;
 		margin-left: 0.3rem;
-		border-top-color: var(--on-formulario);
+		border-top-color: var(--aplicacion);
 	}
 	.dmd-grid-datos-titulo[dmd-grid-orden-ascendente]:after {
 		margin-top: 0.3rem;

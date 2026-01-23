@@ -28,6 +28,7 @@ import { Footer } from "./Footer";
 import { accionBloqueada } from "../../css/accionBloqueada.";
 import { formatCase } from "../../../libs/funciones";
 import { AntieconomicoHandler } from "./Antieconomico";
+import { handleFiscalizacionState } from "./abmFiscalizacionStateHandler";
 
 const MEDIA_CHANGE = "ui.media.timeStamp";
 const SCREEN = "screen.timeStamp";
@@ -121,11 +122,9 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 				pointer-events:none;
 				filter:grayscale(100%);
 			}
-
 			.dmd-grid-datos-registros:not([seleccionado]):nth-child(odd) {
 			background-color: var(--fila-impar);
 			}
-
 			.dmd-grid-datos-registros:not([seleccionado]):nth-child(even) {
 			background-color: var(--fila-par);
 			}
@@ -137,13 +136,13 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			<div class="dmd-grid dmd-grid-theme-normal">
 				<div class="dmd-grid-velo" hidden></div>
 			    <div class="dmd-grid-cabecera">
-				<!-- 	<div @click=${this._menuOcultarDmdGrid}>${SVGS["MENU"]}</div>
-					<label id="tituloGrilla">Fiscalizacion</label>
-			 	<div class="dmd-grid-cabecera-find">
-						<input class="dmd-grid-cabecera-find-input" hidden type="text" autocomplete="off" value="" />
-						<buscar class="dmd-grid-cabecera-find-buscar">${SVGS["SEARCH"]}</buscar>
-						<cerrar class="dmd-grid-cabecera-find-cerrar" hidden>${SVGS["CLOSE"]}</cerrar>
-					</div>  -->
+		   <!-- <div @click=${this._menuOcultarDmdGrid}>${SVGS["MENU"]}</div>
+				 <label id="tituloGrilla">Fiscalizacion</label> -->
+			 	<div class="dmd-grid-cabecera-find" style="display: none;">
+				<input class="dmd-grid-cabecera-find-input" type="text" autocomplete="off" value="" />
+				<buscar class="dmd-grid-cabecera-find-buscar">${SVGS["SEARCH"]}</buscar>
+				<cerrar class="dmd-grid-cabecera-find-cerrar">${SVGS["CLOSE"]}</cerrar>
+				</div>
 				</div>
 				<div class="dmd-grid-cuerpo">
 					<div class="dmd-grid-menu">
@@ -154,7 +153,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 				//this._seleccionarRegistroDmdGrid({ currentTarget: { item } });
 				e.stopPropagation();
 				this._seleccionarFila(item);
-
 				this.modificar();
 			}}>${SVGS["FLAG"]}<label style="display:none">Estado</label>
 					</div>
@@ -167,17 +165,17 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 					<div class="dmd-grid-datos">
 						<div class="dmd-grid-datos-titulos">
                             <input type="checkbox" @change=${this._toggleSeleccionados} .checked=${this._todosSeleccionados()} />
-							<div .campo=${"acta"} class="dmd-grid-datos-titulo"><label>Acta de inspección</label></div>
-							<div .campo=${"ieric"} class="dmd-grid-datos-titulo"><label>IERIC</label></div>
-							<div .campo=${"cuit"} class="dmd-grid-datos-titulo"><label>CUIT</label></div>
-							<div .campo=${"razonsocial"} class="dmd-grid-datos-titulo"><label>Razon Social</label></div>						
-							<div .campo=${"ingreso"} class="dmd-grid-datos-titulo"><label>Fecha de Inicio</label></div>
-							<div .campo=${"asignacion"} class="dmd-grid-datos-titulo"><label>Fecha Asignado</label></div>
-							<div .campo=${"fin"} class="dmd-grid-datos-titulo"><label>Fecha de Fin</label></div>
-							<div .campo=${"fiscalizacion"}  class="dmd-grid-datos-titulo"><label>Fecha de Fiscalización</label></div>
-							<div .campo=${"estado"}  class="dmd-grid-datos-titulo"><label>Estado</label></div>
-							<div .campo=${"fechaEstado"}  class="dmd-grid-datos-titulo"><label>Fecha de estado</label></div>
-							<div .campo=${"girado_fecha"}  class="dmd-grid-datos-titulo"><label>Fecha de Girado</label></div>
+							<div .campo=${"acta"} dmd-grid-orden class="dmd-grid-datos-titulo"><label>Acta de inspección</label></div>
+							<div .campo=${"ieric"} dmd-grid-orden class="dmd-grid-datos-titulo"><label>IERIC</label></div>
+							<div .campo=${"cuit"} dmd-grid-orden class="dmd-grid-datos-titulo"><label>CUIT</label></div>
+							<div .campo=${"razonsocial"}  dmd-grid-orden class="dmd-grid-datos-titulo"><label>Razon Social</label></div>						
+							<div .campo=${"ingreso"} dmd-grid-orden  class="dmd-grid-datos-titulo"><label>Fecha de Inicio</label></div>
+							<div .campo=${"asignacion"} dmd-grid-orden  class="dmd-grid-datos-titulo"><label>Fecha Asignado</label></div>
+							<div .campo=${"fin"} dmd-grid-orden class="dmd-grid-datos-titulo"><label>Fecha de Fin</label></div>
+							<div .campo=${"fiscalizacion"} dmd-grid-orden class="dmd-grid-datos-titulo"><label>Fecha de Fiscalización</label></div>
+							<div .campo=${"estado"} dmd-grid-orden class="dmd-grid-datos-titulo"><label>Estado</label></div>
+							<div .campo=${"fechaEstado"} dmd-grid-orden class="dmd-grid-datos-titulo"><label>Fecha de estado</label></div>
+							<div .campo=${"girado_fecha"} dmd-grid-orden class="dmd-grid-datos-titulo"><label>Fecha de Girado</label></div>
 							<div class="dmd-grid-datos-titulo"><label>Acciones</label>		 			
 						 </div>							
 						</div>
@@ -202,7 +200,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 									<div class="dmd-grid-datos-registro" style="text-align:center">${item.fechaUlitmoEstado}</div>
 									<div class="dmd-grid-datos-registro" style="text-align:center">${item.fechaGiro}</div>
 									<div class="dmd-grid-datos-registro acciones">
-									<div view @click=${() => this._seleccionado(item, () => this.modificar())}>
+					<div view @click=${() => this._seleccionado(item, () => this.modificar())}>
 						${SVGS["FLAG"]}<label style="display:none">Estado</label>
 					</div>
 					<div view @click=${() => this._seleccionado(item, () => this.giro())}>
@@ -214,14 +212,10 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 					<div view @click=${(e) => this._seleccionado(item, () => this.historial())}>
 						${SVGS["EDIT"]}<label style="display:none">Historial</label>
 					</div>
-
-
 					<div view class="accion-login ${item.antieconomico ? 'disabled' : ''}"
-					@click=${(e) => {
-						e.stopPropagation();
+					          @click=${() => {
 						if (item.antieconomico) return;
-						this._seleccionarFila(item);
-						this.antieconomico();
+						this._seleccionado(item, () => this.antieconomico());
 					}}
 					>
 					${SVGS["LOGIN"]}
@@ -240,7 +234,7 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 				this.paginaActual = e.detail.nuevaPagina;
 				this._actualizarPaginado();
 			}}
-			></ver-paginacion>
+			></ver-paginacion> 
 					</div>
 				</div>
 			</div>
@@ -278,10 +272,8 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			store.dispatch(showWarning("Error", "Debe seleccionar un registro", "fondoAmarillo", 4000));
 			return;
 		}
-
 		const handler = this.shadowRoot.getElementById("handlerAntieconomico");
 		if (!handler) return console.error("No se encontró el componente AntieconomicoHandler");
-
 		handler.show(this.item.id);
 		console.log("ID del legajo que se va a marcar:", this.item.id);
 
@@ -293,7 +285,6 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			this.dataSource[index].antieconomico = true;
 			this._actualizarPaginado();
 		}
-
 	}
 	_handleLegajosObtenidos(e) {
 		console.log("Legajos recibidos:", e.detail.data);
@@ -330,71 +321,10 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 		const final = inicio + this.porPagina;
 		this.grid = [...this.dataSource.slice(inicio, final)];
 	}
-	stateChanged(state, name) {
-		if (name == SCREEN || name == MEDIA_CHANGE) {
-			this.mediaSize = state.ui.media.size;
-			this.hidden = true;
-			this.current = state.screen.name;
-			const haveBodyArea = isInLayout(state, this.area);
-			const SeMuestraEnUnasDeEstasPantallas = "-abmFiscalizacion-".indexOf("-" + state.screen.name + "-") != -1;
-			if (haveBodyArea && SeMuestraEnUnasDeEstasPantallas) {
-				this.hidden = false;
-				//if (!state.referidos.entities) {
-				//	store.dispatch(getTable(state.usuarios.logueo.entities.id));
-				//}
-				if (!this.dataSource || this.dataSource.length === 0) {
-					this.dataSource = this.dato;
-					this.grid = [...this.dataSource];
-				}
-				//this.shadowRoot.getElementById("tituloGrilla").textContent =state.usuarios.logueo.entities.apellidoNombre + " " + state.referidos.entities.noVotaron + "/" + state.referidos.entities.total
-				this.updateComplete.then(() => {
-					//this._buscarDmdGrid();
-				});
-			}
-		}
-		if (name == TABLE) {
-			this.dataSource = state.referidos.entities.referidos;
-			this.shadowRoot.getElementById("tituloGrilla").textContent = state.usuarios.logueo.entities.apellidoNombre + " " + state.referidos.entities.noVotaron + "/" + state.referidos.entities.total
-			this._buscarDmdGrid();
-		}
-		if (name == TABLE_ERROR) {
-			store.dispatch(showWarning("Error", "No se pudo acceder a los datos, verifique su conexion", "fondoAmarillo", 4000));
-		}
-		if (name === FILTRO_ACEPTAR) {
-			const dataFiltrada =
-				state.pageAbmFiscalizacionFiltro?.aceptar?.item;
-			if (!Array.isArray(dataFiltrada)) {
-				return;
-			}
-			this.dataSource = [...dataFiltrada];
-			this.paginaActual = 1;
-			this._actualizarPaginado();
-		}
-		if (name === FILTRO_LIMPIAR) {
-			this.dataSource = [...this.dataOriginal];
-			this.grid = [...this.dataOriginal];
-			this.item = null;
-			const obtener = this.shadowRoot.getElementById("obtener-legajos");
-			if (obtener) {
-				obtener.refresh();
-			}
+stateChanged(state, name) {
+    handleFiscalizacionState(this, state, name);
+}
 
-		}
-		if (name == EXPORT_EXCEL_OK) {
-			let csv = '';
-			let headers = Object.keys(this.grid[0]);
-			csv += headers.join(';') + '\n';
-			this.grid.forEach(function (row) {
-				let data = headers.map(header => row[header]).join(';');
-				csv += data + '\n';
-			});
-			let hiddenElement = document.createElement('a');
-			hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv);
-			hiddenElement.target = '_blank';
-			hiddenElement.download = 'Fiscalizacion.csv';
-			hiddenElement.click();
-		}
-	}
 	cargarLegajos(filtroFecha) {
 		if (filtroFecha) {
 			this.filtroFecha = filtroFecha;
@@ -549,13 +479,11 @@ export class abmFiscalizacion extends dmdGridBase(connect(store, EXPORT_EXCEL_OK
 			)
 		);
 	}
-
 	async _filtrarPorFecha() {
 		if (!this.filtroFecha || !this.filtroFecha.length) {
 			this.grid = [...this.dataSource];
 			return;
 		}
-
 		const filtro = this.filtroFecha[0];
 		const fechaId = filtro.fechaId;
 		const desde = filtro.FechaDesde;
